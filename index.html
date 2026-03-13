@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prachi & Arpit Bear Love Story 🧸</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Comic Sans MS';
+background:linear-gradient(#ffe6f2,#fff0e6);
+text-align:center;
+overflow:hidden;
+}
+
+h1{
+color:#ff4d88;
+font-size:50px;
+margin-top:40px;
+}
+
+.story{
+font-size:22px;
+width:70%;
+margin:auto;
+color:#5a3d2b;
+min-height:120px;
+}
+
+.bear{
+font-size:100px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+}
+
+.scene{
+display:none;
+margin-top:40px;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+margin:20px;
+cursor:pointer;
+}
+
+.next{
+background:#ff66a3;
+color:white;
+}
+
+.yes{
+background:#ff3399;
+color:white;
+}
+
+.no{
+background:#999;
+position:absolute;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-900px)}
+}
+
+.final{
+font-size:60px;
+margin-top:200px;
+color:#ff3399;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🧸 The Bear Love Story 🧸</h1>
+
+<div class="story" id="story">
+Once upon a time there was a cute brown bear named Arpit...
+</div>
+
+<div class="scene" id="scene1">
+<div class="bear">🐻</div>
+<button class="next" onclick="scene2()">Next</button>
+</div>
+
+<div class="scene" id="scene2">
+<div class="bear">🐻‍❄️</div>
+<div class="story">One day he met a beautiful white bear named Prachi...</div>
+<button class="next" onclick="scene3()">Next</button>
+</div>
+
+<div class="scene" id="scene3">
+<div class="bear">🐻 ❤️ 🐻‍❄️</div>
+<div class="story">
+They became best friends and spent every moment together.  
+The brown bear slowly realized something magical…
+</div>
+<button class="next" onclick="scene4()">Next</button>
+</div>
+
+<div class="scene" id="scene4">
+<div class="bear">🐻 🧸 💕 🐻‍❄️</div>
+<div class="story">
+He was deeply in love with the white bear.
+So he gathered all his courage to ask her something special...
+</div>
+<button class="next" onclick="scene5()">Next</button>
+</div>
+
+<div class="scene" id="scene5">
+<div class="bear">🐻‍❄️ 💍 🐻</div>
+<div class="story">
+Prachi… will you be the white bear that stays with this brown bear forever?
+</div>
+
+<button class="yes" onclick="yesClick()">YES ❤️</button>
+<button class="no" onmouseover="run()">NO 😜</button>
+
+</div>
+
+<script>
+
+/* start first scene */
+
+document.getElementById("scene1").style.display="block";
+
+/* scenes */
+
+function scene2(){
+document.getElementById("scene1").style.display="none";
+document.getElementById("scene2").style.display="block";
+}
+
+function scene3(){
+document.getElementById("scene2").style.display="none";
+document.getElementById("scene3").style.display="block";
+}
+
+function scene4(){
+document.getElementById("scene3").style.display="none";
+document.getElementById("scene4").style.display="block";
+}
+
+function scene5(){
+document.getElementById("scene4").style.display="none";
+document.getElementById("scene5").style.display="block";
+}
+
+/* running no button */
+
+function run(){
+
+var x=Math.random()*window.innerWidth;
+var y=Math.random()*window.innerHeight;
+
+var btn=document.querySelector(".no");
+
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+
+}
+
+/* yes */
+
+function yesClick(){
+
+document.body.innerHTML="<div class='final'>🧸 Prachi ❤️ Arpit Forever 🧸</div>";
+
+}
+
+/* floating hearts */
+
+setInterval(function(){
+
+var heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.top="100%";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+
+},400);
+
+</script>
+
+</body>
+</html>
